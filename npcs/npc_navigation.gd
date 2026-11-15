@@ -41,7 +41,6 @@ func _physics_process(delta):
 			look_target = navigation_agent.target_position
 		
 		velocity = current_agent_position.direction_to(next_path_position) * (movement_speed + (float(sees_player) * added_chase_speed))
-		print(velocity)
 	else:
 		velocity = Vector3.ZERO
 		
@@ -59,22 +58,13 @@ func rotate_towards(delta :float):
 	rotation.z = 0
 
 func wait_then_return(wait_time : float = 1):
-	print("balatro")
 	hunting = false
 	await get_tree().create_timer(wait_time).timeout
 	if !(sees_player or hunting):
 		set_movement_target(home_node.global_position)
 		navigation_agent.target_desired_distance = 0.3
 		navigation_agent.path_desired_distance = 0.3
-		
-func _on_area_3d_body_shape_entered(body_rid: RID, body: Node3D, body_shape_index: int, local_shape_index: int) -> void:
-	sees_player = true
-	hunting = false
 
-func _on_area_3d_body_shape_exited(body_rid: RID, body: Node3D, body_shape_index: int, local_shape_index: int) -> void:
-	sees_player = false
-	hunting = true
-	set_movement_target(PlayerData.player.global_position)
 
 func _on_navigation_finished():
 	print("NAV FINISHED")
@@ -84,3 +74,14 @@ func _on_navigation_finished():
 	if navigation_agent.target_position == home_node.global_position:
 		look_target = home_node.global_basis.z
 		print("swing your arme")
+
+
+func _on_vision_body_shape_entered(body_rid: RID, body: Node3D, body_shape_index: int, local_shape_index: int) -> void:
+	sees_player = true
+	hunting = false
+
+
+func _on_vision_body_shape_exited(body_rid: RID, body: Node3D, body_shape_index: int, local_shape_index: int) -> void:
+	sees_player = false
+	hunting = true
+	set_movement_target(PlayerData.player.global_position)

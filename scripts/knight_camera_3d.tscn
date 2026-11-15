@@ -14,7 +14,7 @@
 [ext_resource type="Material" uid="uid://bmp11i64m7itx" path="res://assets/materials/eye_leon.tres" id="11_ssfqy"]
 [ext_resource type="Material" uid="uid://itsa8gf00q6n" path="res://assets/materials/mud_lips.tres" id="12_pv4e8"]
 
-[sub_resource type="CompositorEffect" id="CompositorEffect_6a6wx"]
+[sub_resource type="CompositorEffect" id="CompositorEffect_i3ml2"]
 resource_local_to_scene = false
 resource_name = ""
 enabled = true
@@ -26,12 +26,13 @@ alpha = 0.491
 brightmod = 4.5
 metadata/_custom_type_script = "uid://cd6xw0esc5ed6"
 
-[sub_resource type="Compositor" id="Compositor_2bu0n"]
-compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_6a6wx")])
+[sub_resource type="Compositor" id="Compositor_51kly"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_i3ml2")])
 
 [node name="KnightCamera" type="Camera3D" unique_id=1231323592]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
-compositor = SubResource("Compositor_2bu0n")
+compositor = SubResource("Compositor_51kly")
+fov = 28.0
 script = ExtResource("2_wd8nl")
 
 [node name="AutoShaderApplication" type="Node" parent="." unique_id=46750868]

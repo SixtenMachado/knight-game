@@ -55,8 +55,10 @@ void fragment() {
 		squiggle_uv = SCREEN_UV + direction * strength * 0.005;
 		}
 	
+	vec4 adjusted_texture;
+	
 	if(black_and_white == false){
-	vec4 adjusted_texture = mix(black_color, red_color, texture(input_texture, squiggle_uv * uv_mult + (uv_scroll * TIME)).x);
+	adjusted_texture = mix(black_color, red_color, texture(input_texture, squiggle_uv * uv_mult + (uv_scroll * TIME)).x);
 	ALBEDO = adjusted_texture.rgb;
 	}
 	
