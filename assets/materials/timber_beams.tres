@@ -8,7 +8,8 @@
 render_priority = 0
 shader = ExtResource("1_5aahu")
 shader_parameter/input_texture = ExtResource("2_5aahu")
-shader_parameter/black_color = Color(0.25490198, 0.22352941, 0.18039216, 1)
+shader_parameter/black_and_white = true
+shader_parameter/black_color = Color(0.4073383, 0.3637488, 0.30196112, 1)
 shader_parameter/red_color = Color(0, 0, 0, 1)
 shader_parameter/emission_mult = 0.0
 shader_parameter/uv_mult = Vector2(10, 10)

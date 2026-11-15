@@ -20,23 +20,26 @@ func player_exited_check(body) -> void:
 	camera.leon.hide()
 	
 func _ready() -> void:
-	print("balatro")
+	
 	body_entered.connect(player_entered_check);
 	body_exited.connect(player_exited_check);
 	if Engine.is_editor_hint():
 		set_collision_mask_value(3, true)
 		set_collision_layer_value(1, false)
 		if camera == null:
-			var new_camera : Camera3D = load("res://scenes/knight_camera_3d.tscn").instantiate();
+			var new_camera : Camera3D = load("uid://b5e5wg0q5737m").instantiate();
 			add_child(new_camera,true);
 			new_camera.owner = get_tree().edited_scene_root;
 			camera = new_camera;
+			print("camera created", camera)
 		if collision_shape == null:
 			var new_collision_shape : CollisionShape3D = CollisionShape3D.new();
 			add_child(new_collision_shape,true);
 			new_collision_shape.owner = get_tree().edited_scene_root;
 			collision_shape = new_collision_shape;
 			collision_shape.shape = BoxShape3D.new();
+			collision_shape.debug_color = Color("7095636b")
+			print("collision shape created", collision_shape)
 			
 		else:
 			collision_shape.shape = collision_shape.shape.duplicate();

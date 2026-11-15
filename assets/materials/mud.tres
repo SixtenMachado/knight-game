@@ -8,8 +8,9 @@
 render_priority = 0
 shader = ExtResource("1_drvnf")
 shader_parameter/input_texture = ExtResource("2_drvnf")
+shader_parameter/black_and_white = true
 shader_parameter/black_color = Color(0.056587905, 0.020931352, 0.054602392, 1)
-shader_parameter/red_color = Color(0.23730195, 0.1654396, 0.11657751, 1)
+shader_parameter/red_color = Color(0.14231366, 0.09066952, 0.05909711, 1)
 shader_parameter/emission_mult = 0.0
 shader_parameter/uv_mult = Vector2(10, 10)
 shader_parameter/uv_scroll = Vector2(0, 0)

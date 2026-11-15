@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Knight Game"
-run/main_scene="uid://cyu0u71vlstrq"
+run/main_scene="uid://cb4vcfcow8r47"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://cuisd4atjc5ea"
 
@@ -153,4 +153,8 @@ rendering_device/driver.windows="d3d12"
 lights_and_shadows/directional_shadow/size=8192
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+anti_aliasing/quality/use_debanding=true
+environment/volumetric_fog/volume_size=256
+environment/volumetric_fog/volume_depth=256
+environment/volumetric_fog/use_filter=0
 lights_and_shadows/positional_shadow/atlas_size=8192

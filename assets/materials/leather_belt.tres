@@ -8,6 +8,7 @@
 render_priority = 0
 shader = ExtResource("1_4aroy")
 shader_parameter/input_texture = ExtResource("2_8e66m")
+shader_parameter/black_and_white = true
 shader_parameter/black_color = Color(0.07, 0.04536, 0.0392, 1)
 shader_parameter/red_color = Color(0.08153456, 0.036744542, 0.05240462, 1)
 shader_parameter/emission_mult = 0.0

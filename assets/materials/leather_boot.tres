@@ -8,6 +8,7 @@
 render_priority = 0
 shader = ExtResource("1_gqnhr")
 shader_parameter/input_texture = ExtResource("2_f62hc")
+shader_parameter/black_and_white = true
 shader_parameter/black_color = Color(0.1292344, 0.105512805, 0.055550776, 1)
 shader_parameter/red_color = Color(0.18768921, 0.15137106, 0.10364979, 1)
 shader_parameter/emission_mult = 0.0

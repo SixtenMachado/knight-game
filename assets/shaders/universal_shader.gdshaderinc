@@ -2,6 +2,7 @@ render_mode vertex_lighting, cull_disabled, specular_disabled;
 
 uniform sampler2D input_texture : filter_nearest;
 
+uniform bool black_and_white = true;
 uniform vec4 black_color : source_color;
 uniform vec4 red_color : source_color;
 
@@ -28,6 +29,10 @@ group_uniforms;
 varying vec4 modulate;
 varying vec2 noise_uv;
 
+float luma(vec4 color) {
+  return dot(color.rgb, vec3(0.299, 0.587, 0.114));
+}
+
 void vertex() {
 	// Called for every vertex the material is visible on.
 	modulate = COLOR;
@@ -50,9 +55,16 @@ void fragment() {
 		squiggle_uv = SCREEN_UV + direction * strength * 0.005;
 		}
 	
+	if(black_and_white == false){
 	vec4 adjusted_texture = mix(black_color, red_color, texture(input_texture, squiggle_uv * uv_mult + (uv_scroll * TIME)).x);
-	
 	ALBEDO = adjusted_texture.rgb;
+	}
+	
+	if(black_and_white == true){
+		float black_lum = luma(black_color);
+		float white_lum = luma(red_color);
+		ALBEDO = mix(vec4(black_lum), vec4(white_lum), texture(input_texture, squiggle_uv * uv_mult + (uv_scroll * TIME)).x).rgb;
+	}
 	
 	//Use this if squiggle sucks
 	//ALBEDO = mix(black_color, red_color, texture(input_texture, UV * uv_mult).x);
