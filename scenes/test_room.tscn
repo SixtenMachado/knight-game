@@ -461,7 +461,7 @@ sky_mode = 1
 [node name="KnightLight" parent="SubViewportContainer/SubViewport/shelter room" unique_id=1326030808 instance=ExtResource("20_pjeai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47683227, 0.16406219, -3.0817332)
 light_color = Color(1, 0.685, 0.55, 1)
-light_energy = 0.38351822
+light_energy = 0.40984425
 omni_range = 2.4
 radius = 2.4
 flicker_enabled = true
@@ -498,6 +498,7 @@ metadata/_edit_group_ = true
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2.0515716, 0.44409233)
 
 [node name="CameraZone" type="Area3D" parent="SubViewportContainer/SubViewport/shelter room" unique_id=1519146493 node_paths=PackedStringArray("camera", "collision_shape")]
+visible = false
 collision_layer = 0
 collision_mask = 5
 script = ExtResource("9_xsufa")
@@ -514,6 +515,7 @@ transform = Transform3D(0.90408254, -0.13701668, 0.4047978, 0, 0.9472102, 0.3206
 
 [node name="CameraZone2" type="Area3D" parent="SubViewportContainer/SubViewport/shelter room" unique_id=806672342 node_paths=PackedStringArray("camera", "collision_shape")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3569713, 1.9732904, -6.2668743)
+visible = false
 collision_layer = 0
 collision_mask = 5
 script = ExtResource("9_xsufa")
@@ -531,6 +533,7 @@ shape = SubResource("BoxShape3D_y8oa5")
 
 [node name="CameraZone3" type="Area3D" parent="SubViewportContainer/SubViewport/shelter room" unique_id=800867207 node_paths=PackedStringArray("camera", "collision_shape")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3461714, 1.9732904, -5.412034)
+visible = false
 collision_layer = 0
 collision_mask = 5
 script = ExtResource("9_xsufa")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d4do8k13o75nd"
+path="res://.godot/imported/dont go in the shed.ogg-b5c2206f91871c66c451b0763651880b.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/dont go in the shed.ogg"
+dest_files=["res://.godot/imported/dont go in the shed.ogg-b5c2206f91871c66c451b0763651880b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -11,16 +11,19 @@ func player_entered_check(body) -> void:
 	if body is not Player:
 		return;
 	camera.make_current();
-	camera.leon.show()
+	show()
 	player_entered_area.emit();
 func player_exited_check(body) -> void:
 	if body is not Player:
 		return;
 	player_exited_area.emit();
-	camera.leon.hide()
-	
+
+func _process(delta: float) -> void:
+	if visible:
+		if !camera.current:
+			hide()
+
 func _ready() -> void:
-	
 	body_entered.connect(player_entered_check);
 	body_exited.connect(player_exited_check);
 	if Engine.is_editor_hint():
@@ -43,4 +46,5 @@ func _ready() -> void:
 			
 		else:
 			collision_shape.shape = collision_shape.shape.duplicate();
-			
+	else:
+		hide()
