@@ -6,14 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://lxw3sk1dr86h" path="res://textures/knightsky.png" id="4_il2jm"]
 [ext_resource type="Script" uid="uid://cuxady6g7wl4r" path="res://tools/auto_shader_application.gd" id="5_ikiii"]
 [ext_resource type="PackedScene" uid="uid://clgjh8w7knl4h" path="res://blender/knightnew.blend" id="6_cbp6q"]
-[ext_resource type="Material" uid="uid://q62qpke3udtv" path="res://assets/materials/leather_belt.tres" id="7_26xuy"]
-[ext_resource type="Material" uid="uid://ce774jksrmatq" path="res://assets/materials/metal_clasp.tres" id="8_bc84e"]
-[ext_resource type="Material" uid="uid://cv3u6g73xoqis" path="res://assets/materials/leather_pouch.tres" id="9_wukud"]
-[ext_resource type="Material" uid="uid://dk467go3uxonq" path="res://assets/materials/mail_chainmail.tres" id="10_il2jm"]
-[ext_resource type="Material" uid="uid://c4kns44xuer57" path="res://assets/materials/scribble.tres" id="11_wjb0r"]
-[ext_resource type="Material" uid="uid://cg846j1rar3ck" path="res://assets/materials/fabric_padding.tres" id="12_mc2jv"]
-[ext_resource type="Material" uid="uid://bkmcuhbdt6og6" path="res://assets/materials/leather_boot.tres" id="13_bo7i5"]
-[ext_resource type="Material" uid="uid://pxsnxjx7clip" path="res://assets/materials/fabric_hood.tres" id="14_4h6ng"]
 [ext_resource type="PackedScene" uid="uid://bqhsfse2vo5fj" path="res://blender/bridge.blend" id="15_il2jm"]
 [ext_resource type="Material" uid="uid://deaht427107oi" path="res://assets/materials/stonebricks_bridge.tres" id="16_wjb0r"]
 [ext_resource type="Material" uid="uid://bs2gtu5vaox77" path="res://assets/materials/grass_yellow.tres" id="17_mc2jv"]
@@ -45,11 +37,11 @@ compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_6a6w
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fj5cn"]
 shader = ExtResource("2_70uel")
+shader_parameter/strength = 20.0
 shader_parameter/bands = 11
 shader_parameter/band_pixel_width = 9.0
 shader_parameter/division_mult = 1.0
 shader_parameter/exponential_steps = 7
-shader_parameter/curb = 20.0
 shader_parameter/albedo = ExtResource("3_70uel")
 shader_parameter/albedo_scale = 1.25
 shader_parameter/speed = Vector2(0.04, 0)
@@ -156,29 +148,6 @@ metadata/_custom_type_script = "uid://cuxady6g7wl4r"
 
 [node name="knightnew" parent="." unique_id=1524369601 instance=ExtResource("6_cbp6q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.299547, 0.06572604, -11.654076)
-
-[node name="Belt" parent="knightnew" index="0" unique_id=1041319425]
-surface_material_override/0 = ExtResource("7_26xuy")
-surface_material_override/1 = ExtResource("8_bc84e")
-surface_material_override/2 = ExtResource("9_wukud")
-
-[node name="Body" parent="knightnew" index="1" unique_id=2017726860]
-surface_material_override/0 = ExtResource("10_il2jm")
-surface_material_override/1 = ExtResource("11_wjb0r")
-surface_material_override/2 = ExtResource("12_mc2jv")
-surface_material_override/3 = ExtResource("13_bo7i5")
-
-[node name="Cloak" parent="knightnew" index="2" unique_id=1437592977]
-surface_material_override/0 = ExtResource("8_bc84e")
-surface_material_override/1 = ExtResource("14_4h6ng")
-
-[node name="Leg_L" parent="knightnew" index="3" unique_id=1672791242]
-surface_material_override/0 = ExtResource("13_bo7i5")
-surface_material_override/1 = ExtResource("12_mc2jv")
-
-[node name="Leg_R" parent="knightnew" index="4" unique_id=719975065]
-surface_material_override/0 = ExtResource("13_bo7i5")
-surface_material_override/1 = ExtResource("12_mc2jv")
 
 [node name="bridge" parent="." unique_id=1461150449 instance=ExtResource("15_il2jm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4823475, 0, 0)

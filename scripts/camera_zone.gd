@@ -19,7 +19,7 @@ func player_exited_check(body) -> void:
 	player_exited_area.emit();
 
 func _process(delta: float) -> void:
-	if visible:
+	if visible and !Engine.is_editor_hint():
 		if !camera.current:
 			hide()
 

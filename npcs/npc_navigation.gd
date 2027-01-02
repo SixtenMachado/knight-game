@@ -30,8 +30,8 @@ func set_movement_target(movement_target: Vector3):
 
 func _physics_process(delta):
 	if sees_player:
-		set_movement_target(PlayerData.player.global_position + (PlayerData.player.global_position.direction_to(global_position) * 0.9))
-		look_target = PlayerData.player.global_position
+		set_movement_target(PlayerData.player.global_position)
+		look_target = (PlayerData.player.global_position + (PlayerData.player.global_position.direction_to(global_position) * 0.9))
 	
 	if not navigation_agent.is_navigation_finished():
 		var current_agent_position: Vector3 = global_position
